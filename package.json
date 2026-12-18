@@ -1,0 +1,16 @@
+{
+  "name": "hydro-checkuser",
+  "version": "1.1.0",
+  "description": "Hydro 反滥用插件：讨论区/工单发帖冷却（按 IP 段 + 该段内最高等级）、Cloudflare 风格人机验证、每 IP 段 3 天限注册 1 个账号",
+  "main": "index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "dependencies": {
+    "hydrooj": ">=5.0.0 <6"
+  }
+}

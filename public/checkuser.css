@@ -1,0 +1,196 @@
+/* hydro-checkuser 前端样式：Cloudflare 风格验证框 + 冷却提示 */
+
+.cu-verify {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    vertical-align: middle;
+    margin: 0 14px 8px 0;
+    padding: 9px 14px 9px 10px;
+    min-width: 218px;
+    box-sizing: border-box;
+    border: 1px solid #e3e3e3;
+    border-radius: 6px;
+    background: #fafafa;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+    font-size: 14px;
+    line-height: 1.25;
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.cu-verify:hover {
+    border-color: #cfcfcf;
+    background: #f5f5f5;
+}
+
+.cu-verify:focus-visible {
+    border-color: #f38020;
+    box-shadow: 0 0 0 3px rgba(243, 128, 32, .18);
+}
+
+.cu-verify__box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    border: 2px solid #c4c4c4;
+    border-radius: 4px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color .15s ease, background .15s ease;
+}
+
+.cu-verify:hover .cu-verify__box {
+    border-color: #a9a9a9;
+}
+
+.cu-verify__spinner,
+.cu-verify__tick,
+.cu-verify__cross {
+    display: none;
+}
+
+.cu-verify__tick {
+    width: 20px;
+    height: 20px;
+    color: #1a9c46;
+}
+
+.cu-verify__cross {
+    width: 16px;
+    height: 16px;
+    color: #d93b3b;
+}
+
+.cu-verify__spinner {
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 2px solid #f0d3b8;
+    border-top-color: #f38020;
+    border-radius: 50%;
+    animation: cu-spin .7s linear infinite;
+}
+
+@keyframes cu-spin {
+    to { transform: rotate(360deg); }
+}
+
+.cu-verify__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.cu-verify__title {
+    font-weight: 600;
+    color: #232323;
+    white-space: nowrap;
+}
+
+.cu-verify__sub {
+    font-size: 12px;
+    color: #8a8a8a;
+    white-space: nowrap;
+}
+
+/* 验证中 */
+.cu-verify.is-verifying .cu-verify__spinner { display: block; }
+.cu-verify.is-verifying .cu-verify__box { border-color: #f38020; }
+
+/* 验证通过 */
+.cu-verify.is-done {
+    border-color: #b7e2c5;
+    background: #f4fbf6;
+    cursor: default;
+}
+.cu-verify.is-done .cu-verify__box {
+    border-color: #1a9c46;
+    background: #eaf8ef;
+}
+.cu-verify.is-done .cu-verify__tick { display: block; }
+.cu-verify.is-done .cu-verify__title { color: #1a7a38; }
+.cu-verify.is-done .cu-verify__sub { color: #5aa874; }
+
+/* 验证失败 */
+.cu-verify.is-error {
+    border-color: #f0bcbc;
+    background: #fdf5f5;
+}
+.cu-verify.is-error .cu-verify__box { border-color: #d93b3b; }
+.cu-verify.is-error .cu-verify__cross { display: block; }
+.cu-verify.is-error .cu-verify__title { color: #b62f2f; }
+
+.cu-shake {
+    animation: cu-shake .45s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes cu-shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+}
+
+/* 冷却提示 */
+.cu-cooldown {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border: 1px solid #f3d9b5;
+    border-left: 4px solid #f38020;
+    border-radius: 4px;
+    background: #fff8ee;
+    color: #7a4a10;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cu-cooldown b {
+    color: #d2600b;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 冷却期间禁用提交按钮 */
+button.cu-btn-disabled,
+button.cu-btn-disabled:hover {
+    opacity: .5;
+    cursor: not-allowed;
+    filter: grayscale(.35);
+}
+
+/* 深色主题兜底（站点若有 dark 模式） */
+@media (prefers-color-scheme: dark) {
+    .cu-verify {
+        border-color: #3a3f45;
+        background: #24282d;
+    }
+    .cu-verify:hover { border-color: #4c525a; background: #2b3037; }
+    .cu-verify__box { border-color: #565c64; background: #1c2024; }
+    .cu-verify__title { color: #e8e8e8; }
+    .cu-verify__sub { color: #9aa0a6; }
+    .cu-verify.is-done { border-color: #2c5f3f; background: #1e2a22; }
+    .cu-verify.is-done .cu-verify__box { background: #1b3a27; }
+    .cu-verify.is-error { border-color: #5f3030; background: #2a1e1e; }
+    .cu-cooldown {
+        border-color: #5a4526;
+        background: #2a2419;
+        color: #e0c9a6;
+    }
+    .cu-cooldown b { color: #f3a15a; }
+}
+
+/* 窄屏时让验证框独占一行，避免和按钮挤在一起 */
+@media (max-width: 640px) {
+    .cu-verify {
+        display: flex;
+        width: 100%;
+        margin: 0 0 10px;
+    }
+}

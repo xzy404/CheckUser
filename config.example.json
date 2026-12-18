@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "ipv4Prefix": 24,
+  "ipv6Prefix": 64,
+  "verifyMinSeconds": 3,
+  "verifyTtlSeconds": 1800,
+  "bypassUids": []
+}
